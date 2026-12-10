@@ -438,7 +438,7 @@
     <div class="progress-box">
       <div class="progress-header">
         <span>Progres Bacaan Al-Fatihah</span>
-        <span id="progress-text">0 / 17 Selesai</span>
+        <span id="progress-text">0 / 21 Selesai</span>
       </div>
       <div class="progress-bar-bg">
         <div class="progress-bar-fill" id="progress-fill"></div>
@@ -447,10 +447,11 @@
 
     <!-- Filter Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" onclick="filterGroup('all', this)">Semua (17)</button>
-      <button class="tab-btn" onclick="filterGroup('nabi', this)">Nabi Muhammad SAW</button>
+      <button class="tab-btn active" onclick="filterGroup('all', this)">Semua (21)</button>
+      <button class="tab-btn" onclick="filterGroup('nabi', this)">Nabi Muhammad SAW (1)</button>
       <button class="tab-btn" onclick="filterGroup('tatang', this)">Keluarga Tatang Tarmedi (12)</button>
-      <button class="tab-btn" onclick="filterGroup('dian', this)">Keluarga Dian Remi Octavinalis (4)</button>
+      <button class="tab-btn" onclick="filterGroup('dian_octa', this)">Keluarga Dian Remi Octavinalis (4)</button>
+      <button class="tab-btn" onclick="filterGroup('dian_okta', this)">Keluarga Dian Remi Oktavinalis (4)</button>
     </div>
 
     <!-- Master Al-Fatihah Reference -->
@@ -620,37 +621,68 @@
 
       // 3. Daftar Keluarga Bin Dian Remi Octavinalis
       {
-        id: "dian-1",
-        group: "dian",
+        id: "dian-octa-1",
+        group: "dian_octa",
         groupTitle: "3. Daftar Keluarga Bin Dian Remi Octavinalis",
         nama: "Muhammad Raditya Nugraha",
         gender: "L",
         orangTua: "Dian Remi Octavinalis"
       },
       {
-        id: "dian-2",
-        group: "dian",
+        id: "dian-octa-2",
+        group: "dian_octa",
         nama: "Raditya Nugraha",
         gender: "L",
         orangTua: "Dian Remi Octavinalis"
       },
       {
-        id: "dian-3",
-        group: "dian",
+        id: "dian-octa-3",
+        group: "dian_octa",
         nama: "Reval Dwi Putra",
         gender: "L",
         orangTua: "Dian Remi Octavinalis"
       },
       {
-        id: "dian-4",
-        group: "dian",
+        id: "dian-octa-4",
+        group: "dian_octa",
         nama: "Reval Purbal",
         gender: "L",
         orangTua: "Dian Remi Octavinalis"
+      },
+
+      // 4. Daftar Keluarga Bin Dian Remi Oktavinalis
+      {
+        id: "dian-okta-1",
+        group: "dian_okta",
+        groupTitle: "4. Daftar Keluarga Bin Dian Remi Oktavinalis",
+        nama: "Muhammad Raditya Nugraha",
+        gender: "L",
+        orangTua: "Dian Remi Oktavinalis"
+      },
+      {
+        id: "dian-okta-2",
+        group: "dian_okta",
+        nama: "Raditya Nugraha",
+        gender: "L",
+        orangTua: "Dian Remi Oktavinalis"
+      },
+      {
+        id: "dian-okta-3",
+        group: "dian_okta",
+        nama: "Reval Dwi Putra",
+        gender: "L",
+        orangTua: "Dian Remi Oktavinalis"
+      },
+      {
+        id: "dian-okta-4",
+        group: "dian_okta",
+        nama: "Reval Purbal",
+        gender: "L",
+        orangTua: "Dian Remi Oktavinalis"
       }
     ];
 
-    let completedIds = JSON.parse(localStorage.getItem('fatihah_done') || '[]');
+    let completedIds = JSON.parse(localStorage.getItem('fatihah_done_v2') || '[]');
     let currentFilter = 'all';
     let allFatihahOpen = false;
     let arabicFontSize = 26;
@@ -721,102 +753,4 @@
             <div class="tawasul-latin">${tawasul.html}</div>
           </div>
 
-          <button class="fatihah-toggle" onclick="toggleCardFatihah('${item.id}')">
-            <span>📖 Baca Surah Al-Fatihah di sini</span>
-            <span id="arrow-${item.id}">${allFatihahOpen ? '▲' : '▼'}</span>
-          </button>
-
-          <div class="fatihah-content ${allFatihahOpen ? 'open' : ''}" id="fatihah-${item.id}">
-            ${fatihahHTML}
-          </div>
-
-          <div class="card-actions">
-            <button class="btn-check" onclick="toggleDone('${item.id}')">
-              ${isDone ? '✓ Sudah Dibaca' : 'Tandai Sudah Dibaca'}
-            </button>
-            <button class="btn-copy" onclick="copyText('${tawasul.plain.replace(/'/g, "\\'")}')">
-              Salin
-            </button>
-          </div>
-        `;
-
-        container.appendChild(card);
-      });
-
-      updateProgress();
-    }
-
-    function toggleMasterFatihah() {
-      const box = document.getElementById('master-fatihah-box');
-      const arrow = document.getElementById('master-arrow');
-      box.classList.toggle('open');
-      arrow.textContent = box.classList.contains('open') ? '▲' : '▼';
-    }
-
-    function toggleCardFatihah(id) {
-      const box = document.getElementById(`fatihah-${id}`);
-      const arrow = document.getElementById(`arrow-${id}`);
-      box.classList.toggle('open');
-      arrow.textContent = box.classList.contains('open') ? '▲' : '▼';
-    }
-
-    function toggleAllFatihah() {
-      allFatihahOpen = !allFatihahOpen;
-      renderList();
-    }
-
-    function toggleDone(id) {
-      if (completedIds.includes(id)) {
-        completedIds = completedIds.filter(item => item !== id);
-      } else {
-        completedIds.push(id);
-      }
-      localStorage.setItem('fatihah_done', JSON.stringify(completedIds));
-      renderList();
-    }
-
-    function resetProgress() {
-      if (confirm('Reset semua tanda bacaan yang sudah selesai?')) {
-        completedIds = [];
-        localStorage.setItem('fatihah_done', JSON.stringify(completedIds));
-        renderList();
-      }
-    }
-
-    function updateProgress() {
-      const total = daftarBacaan.length;
-      const done = completedIds.length;
-      const percent = Math.round((done / total) * 100);
-      document.getElementById('progress-text').textContent = `${done} / ${total} Selesai (${percent}%)`;
-      document.getElementById('progress-fill').style.width = `${percent}%`;
-    }
-
-    function filterGroup(group, btn) {
-      currentFilter = group;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderList();
-    }
-
-    function copyText(text) {
-      const fullText = `${text}\n\n(Membaca Surah Al-Fatihah 1x)`;
-      navigator.clipboard.writeText(fullText).then(() => {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2000);
-      });
-    }
-
-    function changeFont(delta) {
-      arabicFontSize = Math.min(40, Math.max(18, arabicFontSize + delta));
-      latinFontSize = Math.min(22, Math.max(12, latinFontSize + (delta > 0 ? 1 : -1)));
-      document.documentElement.style.setProperty('--arabic-size', `${arabicFontSize}px`);
-      document.documentElement.style.setProperty('--latin-size', `${latinFontSize}px`);
-    }
-
-    // Inisialisasi awal
-    document.getElementById('master-fatihah-box').innerHTML = buildFatihahHTML();
-    renderList();
-  </script>
-</body>
-</html>
+          <button class="fatihah
